@@ -1,0 +1,70 @@
+#include <iostream>
+using namespace std;
+
+void printArray(int arr[], int size) {
+    for (int i = 0; i < size; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+
+void swap(int &a, int &b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
+void bubbleSort(int arr[], int size) {
+    int totalSteps = 0;
+    int totalSwaps = 0;
+
+    cout << "Kondisi awal array:" << endl;
+    printArray(arr, size);
+
+    cout << "\nProses Sorting" << endl;
+
+    for (int i = 0; i < size-1; i++) {
+        bool swapped = false;
+        for (int j = 0; j < size-i-1; j++) {
+            if (arr[j] < arr[j+1]) {
+                swap(arr[j], arr[j+1]);
+                swapped = true;
+                totalSwaps++;
+            }
+        }
+        
+        printArray(arr, size);
+        totalSteps++;
+
+        if (!swapped) {
+            break;
+        }
+    }
+
+    cout << "\nHasil Sorting Bubble Sort:" << endl;
+    printArray(arr, size);
+
+    cout << "\nTotal langkah Bubble Sort: " << totalSteps << endl;
+    cout << "Total pertukaran Bubble Sort: " << totalSwaps << endl;
+}
+
+int main() {
+    int size;
+
+    // Meminta input dari pengguna untuk ukuran array
+    cout << "Masukkan jumlah elemen array: ";
+    cin >> size;
+
+    int arr[size];
+
+    // Meminta input dari pengguna untuk elemen-elemen array
+    cout << "Masukkan elemen-elemen array:" << endl;
+    for (int i = 0; i < size; i++) {
+        cout << "Elemen ke-" << i+1 << ": ";
+        cin >> arr[i];
+    }
+
+    bubbleSort(arr, size);
+
+    return 0;
+}
